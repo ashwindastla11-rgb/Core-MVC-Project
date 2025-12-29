@@ -1,0 +1,70 @@
+﻿@model IEnumerable<EmployeeTaskManagement.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2>👥 Employee List</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-action="Create" class="btn btn-primary">
+                ➕ Add New Employee
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Phone</th>
+                                <th>Joining Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var employee in Model)
+                            {
+                                <tr>
+                                    <td>@employee.EmployeeId</td>
+                                    <td>@employee.EmployeeName</td>
+                                    <td>@employee.Email</td>
+                                    <td>
+                                        <span class="badge bg-info">@employee.Department</span>
+                                    </td>
+                                    <td>@employee.PhoneNumber</td>
+                                    <td>@employee.JoiningDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@employee.EmployeeId"
+                                           class="btn btn-sm btn-info" title="View Details">
+                                            👁️ View
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h4>⚠️ No Employees Found</h4>
+            <p>Please add employees to get started.</p>
+            <a asp-action="Create" class="btn btn-primary">Add First Employee</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,112 @@
+﻿@model IEnumerable<EmployeeTaskManagement.Models.EmployeeTask>
+
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2>📝 Task List</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-action="Create" class="btn btn-success">
+                ➕ Create New Task
+            </a>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Assigned To</th>
+                                <th>Department</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var task in Model)
+                            {
+                                <tr>
+                                    <td>@task.TaskId</td>
+                                    <td>@task.TaskTitle</td>
+                                    <td>@task.EmployeeName</td>
+                                    <td>
+                                        <span class="badge bg-info">@task.Department</span>
+                                    </td>
+                                    <td>
+                                        @if (task.DueDate.HasValue)
+                                        {
+                                            @task.DueDate.Value.ToString("dd-MMM-yyyy")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No due date</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @switch (task.Status)
+                                        {
+                                            case "Pending":
+                                                <span class="badge bg-warning text-dark">⏳ Pending</span>
+                                                break;
+                                            case "In Progress":
+                                                <span class="badge bg-info">🔄 In Progress</span>
+                                                break;
+                                            case "Completed":
+                                                <span class="badge bg-success">✅ Completed</span>
+                                                break;
+                                            case "Cancelled":
+                                                <span class="badge bg-danger">❌ Cancelled</span>
+                                                break;
+                                            default:
+                                                <span class="badge bg-secondary">@task.Status</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td>
+                                        @switch (task.Priority)
+                                        {
+                                            case "Critical":
+                                                <span class="badge bg-danger">🔴 Critical</span>
+                                                break;
+                                            case "High":
+                                                <span class="badge bg-warning text-dark">🟡 High</span>
+                                                break;
+                                            case "Medium":
+                                                <span class="badge bg-info">🔵 Medium</span>
+                                                break;
+                                            case "Low":
+                                                <span class="badge bg-secondary">⚪ Low</span>
+                                                break;
+                                            default:
+                                                <span class="badge bg-secondary">@task.Priority</span>
+                                                break;
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h4>⚠️ No Tasks Found</h4>
+            <p>Create your first task to get started.</p>
+            <a asp-action="Create" class="btn btn-success">Create First Task</a>
+        </div>
+    }
+</div>
